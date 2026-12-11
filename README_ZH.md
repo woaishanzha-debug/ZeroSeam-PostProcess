@@ -12,7 +12,7 @@
 
 ## 实测效果对比（Ø20×20 mm 测试圆柱）
 
-测试条件：**Bambu Lab P2S** + **黄色 PLA**，0.4 mm 喷嘴，0.16 mm 层高，完全相同的切片参数，仅对比是否挂载 `zeroseam.py`：
+测试条件：**Bambu Lab P2S** + **黄色 PLA Matte（哑光 PLA）**，0.4 mm 喷嘴，0.20 mm 层高，完全相同的切片参数，仅对比是否挂载 `zeroseam.py`：
 
 | 原生切片 Z 缝（处理前） | ZeroSeam 后处理（处理后） |
 | :---: | :---: |
@@ -95,7 +95,7 @@ python3 zeroseam.py model.gcode.3mf -o output/model_zeroseam.gcode.3mf --audit
 
 ## 🧪 诚邀社区实测：测试圆柱挑战！
 
-目前已在 **Bambu Lab P2S + PLA** 上完成实测，欢迎提交更多机型、喷嘴与耗材的实拍报告！
+目前已在 **Bambu Lab P2S + PLA Matte** 上完成实测，欢迎提交更多机型、喷嘴与耗材的实拍报告！
 
 1. 下载仓库自带基准模型：[`examples/test_cylinder_20x20.stl`](examples/test_cylinder_20x20.stl)（Ø20×20 mm，视配置约 10–18 分钟、约 3 g 耗材）。
 2. 用平时配置（对齐接缝）先打一个**对照组**。
@@ -106,7 +106,7 @@ python3 zeroseam.py model.gcode.3mf -o output/model_zeroseam.gcode.3mf --audit
 
 | 打印机 / 固件 | 切片软件 | 耗材 | 喷嘴 | 当前状态 | 备注 / 贡献者 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Bambu Lab P2S** | Bambu Studio | PLA | 0.4 mm | ✅ 已验证 | 作者实测（双墙层 `0` 预览白缝，默认 `6.5 mm` 缓角） |
+| **Bambu Lab P2S** | Bambu Studio | PLA Matte | 0.4 mm | ✅ 已验证 | 作者实测（双墙层 `0` 预览白缝，默认 `6.5 mm` 缓角） |
 | **Bambu Lab X1C / P1S / P1P** | Bambu Studio / OrcaSlicer | PLA / 丝绸 PLA / PETG / ABS | 0.4 mm | 🧪 招募实测 | [点此提交报告](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) |
 | **Bambu Lab A1 / A1 Mini** | Bambu Studio / OrcaSlicer | PLA / 哑光 PLA | 0.4 mm | 🧪 招募实测 | [点此提交报告](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) |
 | **Voron / Klipper / 开源机型** | OrcaSlicer | ABS / ASA / PLA | 0.4 / 0.6 mm | 🧪 招募实测 | 已兼容 `PRINT_END` / `END_PRINT` 与 `bed_shape` — [点此提交报告](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) |

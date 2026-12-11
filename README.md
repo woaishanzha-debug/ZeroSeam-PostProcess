@@ -12,7 +12,7 @@ Instead of stopping and retracting on the outer perimeter (standard Z-seam) or r
 
 ## Real Print Comparison (Ø20×20 mm Benchmark Cylinder)
 
-Printed on **Bambu Lab P2S** with **PLA (Yellow)**, 0.4 mm nozzle, 0.16 mm layer height, identical slicer profile — the only difference is enabling `zeroseam.py`:
+Printed on **Bambu Lab P2S** with **PLA Matte (Yellow)**, 0.4 mm nozzle, 0.20 mm layer height, identical slicer profile — the only difference is enabling `zeroseam.py`:
 
 | Stock Slicer Z-Seam (Before) | ZeroSeam-PostProcess (After) |
 | :---: | :---: |
@@ -121,7 +121,7 @@ Example `--audit` output for `.gcode`:
 
 ## 🧪 Call for Community Testers — Benchmark Cylinder Challenge!
 
-Verified on **Bambu Lab P2S + PLA**, and we welcome real-world test reports across more printers, nozzles, filaments, and geometries!
+Verified on **Bambu Lab P2S + PLA Matte**, and we welcome real-world test reports across more printers, nozzles, filaments, and geometries!
 
 ### How to Join (~10–18 min, ~3 g filament)
 1. Download [`examples/test_cylinder_20x20.stl`](examples/test_cylinder_20x20.stl) (Ø20 × 20 mm).
@@ -133,7 +133,7 @@ Verified on **Bambu Lab P2S + PLA**, and we welcome real-world test reports acro
 
 | Printer / Firmware | Slicer | Filament | Nozzle | Status | Notes / Tester |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **Bambu Lab P2S** | Bambu Studio | PLA | 0.4 mm | ✅ Verified | Author baseline (`0` seams on all paired layers, gentle `6.5 mm` ramp) |
+| **Bambu Lab P2S** | Bambu Studio | PLA Matte | 0.4 mm | ✅ Verified | Author baseline (`0` seams on all paired layers, gentle `6.5 mm` ramp) |
 | **Bambu Lab X1C / P1S / P1P** | Bambu Studio / OrcaSlicer | PLA / PLA Silk / PETG / ABS | 0.4 mm | 🧪 Testers Wanted | [Submit report](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) |
 | **Bambu Lab A1 / A1 Mini** | Bambu Studio / OrcaSlicer | PLA / Matte PLA | 0.4 mm | 🧪 Testers Wanted | [Submit report](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) |
 | **Voron / Klipper / RatRig** | OrcaSlicer | ABS / ASA / PLA | 0.4 / 0.6 mm | 🧪 Testers Wanted | Supports `PRINT_END` / `END_PRINT` & `bed_shape` — [Submit report](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) |
