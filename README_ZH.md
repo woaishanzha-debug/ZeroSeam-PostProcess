@@ -138,9 +138,15 @@ python3 zeroseam.py model.gcode.3mf -o output/model_zeroseam.gcode.3mf --audit
 python3 tests/test_smoke.py
 ```
 
-## 支持与参与
+## 支持与打赏
 
 如果这个小工具让你的打印件更漂亮、省去了打磨接缝的时间，欢迎点个 **Star ⭐** 并提交 [实测报告](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml)，让更多 3D 打印玩家看到并一起参与测试！
+
+如果想请作者喝杯咖啡（或赞助一卷测试耗材），欢迎使用支付宝扫码打赏：
+
+<p align="center">
+  <img src="docs/images/alipay_qr.jpg" alt="支付宝打赏码" width="240" />
+</p>
 
 ## 开源协议
 

@@ -171,6 +171,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on submitting edge-case G-
 
 If ZeroSeam-PostProcess saved you hours of sanding or made your prints cleaner, please **Star ⭐** this repo and submit a [Test Report](https://github.com/woaishanzha-debug/ZeroSeam-PostProcess/issues/new?template=test_report.yml) to help more makers discover and test it!
 
+If you'd like to buy me a cup of coffee (or a spool of test filament), you can tip via Alipay:
+
+<p align="center">
+  <img src="docs/images/alipay_qr.jpg" alt="Alipay Tip QR Code" width="240" />
+</p>
+
 ## License
 
 Licensed under the **MIT License** ([LICENSE](LICENSE)).
