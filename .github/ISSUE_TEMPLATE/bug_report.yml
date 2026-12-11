@@ -1,0 +1,31 @@
+name: 🐛 Bug / Edge-Case Report
+description: Report a safety gate error, crash, or unexpected G-code output
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Slicer Version, OS & Python Version
+      placeholder: "e.g., OrcaSlicer 2.2.0, macOS 15, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the error message or toolpath issue observed in the slicer preview.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command & `--audit` / Error Output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal Sample `.gcode` / `.3mf` (Optional)
+      description: Zip and attach a small failing `.gcode` or `.3mf` so we can reproduce and add a regression test.

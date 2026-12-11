@@ -1,0 +1,61 @@
+name: Build Standalone Executables
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: zeroseam-windows-x64.exe
+            bin_name: zeroseam.exe
+          - os: macos-latest
+            artifact_name: zeroseam-macos-arm64
+            bin_name: zeroseam
+          - os: ubuntu-latest
+            artifact_name: zeroseam-linux-x64
+            bin_name: zeroseam
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build single-file executable
+        run: pyinstaller --onefile --name zeroseam zeroseam.py
+      - name: Smoke-test compiled binary
+        shell: bash
+        run: |
+          "./dist/${{ matrix.bin_name }}" --version
+          python - <<'PY'
+          import json, os, subprocess, tempfile
+          from tests.test_smoke import make_synthetic_cylinder_gcode
+          bin_path = os.path.abspath("dist/${{ matrix.bin_name }}")
+          with tempfile.TemporaryDirectory() as td:
+              src = os.path.join(td, "in.gcode")
+              dst = os.path.join(td, "out", "res.gcode")
+              with open(src, "w", encoding="utf-8") as f:
+                  f.write(make_synthetic_cylinder_gcode(num_layers=2, retract=0.5))
+              proc = subprocess.run([bin_path, src, "-o", dst, "--audit"], capture_output=True, text=True, check=True)
+              info = json.loads(proc.stdout)
+              assert info["coupled_islands"] == 2 and info["z_drops"] == 0, info
+              print("Binary smoke test OK:", info)
+          PY
+      - name: Rename artifact
+        shell: bash
+        run: cp "dist/${{ matrix.bin_name }}" "${{ matrix.artifact_name }}"
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact_name }}

@@ -1,0 +1,65 @@
+name: 🧪 Community Print Test Report
+description: Share your real-world print test results to get added to the Compatibility Matrix!
+title: "[Test Report] <Printer> + <Filament>"
+labels: ["test-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **ZeroSeam-PostProcess**! Every report helps us refine compatibility across printers, slicers, and filaments.
+  - type: input
+    id: printer
+    attributes:
+      label: Printer & Firmware
+      placeholder: "e.g., Bambu Lab X1C / P1S / A1 / Voron 2.4 (Klipper) / Prusa MK4"
+    validations:
+      required: true
+  - type: dropdown
+    id: slicer
+    attributes:
+      label: Slicer
+      options:
+        - Bambu Studio
+        - OrcaSlicer
+        - PrusaSlicer (currently auto-skipped / feature request)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: filament
+    attributes:
+      label: Filament & Nozzle Size
+      placeholder: "e.g., Bambu PLA Silk Gold, 0.4 mm nozzle, 0.16 mm layer height"
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Seam Improvement Result
+      options:
+        - "5/5 - Almost invisible / huge improvement"
+        - "4/5 - Much better than stock, minor gloss/faint line"
+        - "3/5 - Slight improvement"
+        - "2/5 - No obvious difference"
+        - "1/5 - Worse than stock / print artifact"
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Side-by-Side Photos (Drag & Drop Here)
+      description: Please include Before (stock) vs. After (ZeroSeam) photos under angled/raking light if possible.
+      placeholder: Drag and drop your photos here...
+    validations:
+      required: false
+  - type: textarea
+    id: audit
+    attributes:
+      label: CLI Flags & `--audit` Output (Optional)
+      description: Paste any custom CLI flags you used (e.g. `--seam-flush 0.03`) and `--audit` JSON output.
+      render: json
+  - type: textarea
+    id: notes
+    attributes:
+      label: Observations / Suggestions
+      placeholder: Any tactile ridge/dip, cooling notes, or geometry edge cases you noticed?
